@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+ <meta charset="UTF-8">
+ <title>Cadastro de Aluno</title>
+
+ <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="card">
+
+  <div class="header">
+   <h1>Cadastro de Aluno</h1>
+  </div>
+
+  <div class="content">
+
+   <form th:action="@{/alunos/salvar}" th:object="${aluno}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-group">
+
+     <label>Nome</label>
+     <input type="text" th:field="*{nome}" required>
+
+     <span style="color:red"
+           th:if="${#fields.hasErrors('nome')}"
+           th:errors="*{nome}">
+     </span>
+
+    </div>
+
+    <div class="form-group">
+
+     <label>Email</label>
+     <input type="email" th:field="*{email}" required>
+
+     <span style="color:red"
+           th:if="${#fields.hasErrors('email')}"
+           th:errors="*{email}">
+     </span>
+
+    </div>
+
+    <div class="form-group">
+
+     <label>Curso</label>
+     <input type="text" th:field="*{curso}" required>
+
+     <span style="color:red"
+           th:if="${#fields.hasErrors('curso')}"
+           th:errors="*{curso}">
+     </span>
+
+    </div>
+
+    <div class="form-group">
+
+     <label>Idade</label>
+     <input type="number" th:field="*{idade}" required>
+
+     <span style="color:red"
+           th:if="${#fields.hasErrors('idade')}"
+           th:errors="*{idade}">
+     </span>
+
+    </div>
+
+    <button class="btn btn-novo" type="submit">
+     Salvar
+    </button>
+
+    <a href="/alunos" class="btn btn-voltar">
+     Voltar
+    </a>
+
+   </form>
+
+  </div>
+ </div>
+
+</div>
+
+</body>
+</html>
